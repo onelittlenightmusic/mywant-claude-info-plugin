@@ -158,14 +158,17 @@ wantType:
       notify: false
     - name: near_limit
       description: 使用率が80%を超えたとき
+      icon: gauge
       murmur: true
       notify: true
     - name: session_reset
       description: セッションの上限がリセットされたとき
+      icon: timer-reset
       murmur: true
       notify: true
     - name: weekly_reset
       description: 週の上限がリセットされたとき
+      icon: calendar-clock
       murmur: true
       notify: false
 

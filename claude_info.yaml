@@ -10,6 +10,9 @@ wantType:
     category: utility
     pattern: independent
     labels:
+      # What the robot reads a request against, when it asks Laya which want
+      # it is: the type in a few words of its own (laya-option).
+      laya-option: "Claudeの使用量を見る"
       aliases: "claude,Claude使用量"
       user-control: "true"
       # What the tile shows at a glance: the session gauge, as a percentage.
@@ -157,6 +160,8 @@ wantType:
       murmur: false
       notify: false
     - name: near_limit
+      irregular: true   # out of the ordinary: the robot looks at it
+      requires: [notify]   # what it needs done (met by a capability that attends to it)
       description: 使用率が80%を超えたとき
       icon: gauge
       murmur: true
@@ -193,3 +198,12 @@ wantType:
           type: claude_info
         spec:
           params: {}
+
+  # How a want of this type is asked for, in words, and what it is made with
+  # (want-spec asks): what reads requests (the robot, Laya) learns from these
+  # and is tested on them. A parameter left out is one the request does not say.
+  asks:
+    - say: "Claudeの使用量"
+      variants: ["Claudeをどれだけ使ったか", "Claudeの使用状況", "Claudeの残り"]
+    - say: "Claudeをどれだけ使ったか見せて"
+      variants: ["Claudeの使用量を見せて", "Claudeの上限まであとどれくらい？"]

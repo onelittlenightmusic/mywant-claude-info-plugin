@@ -19,6 +19,11 @@ wantType:
       # The card still says the whole of it.
       tile-readout: session_usage_pct
       tile-readout-suffix: "%"
+  # What it says when someone stands on it (see want-type-spec: voice).
+  voice:
+    locale: en
+    lines:
+      - I show how much Claude is left to use
 
   state:
     - name: session_usage_pct
